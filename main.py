@@ -6,9 +6,13 @@ The output directory is determined by the MAKEFUN_OUTPUT_DIR environment
 variable, defaulting to /output. Created files are set to mode 0644.
 """
 import os
+from pathlib import Path
 
-# Read the entry line as raw bytes to preserve exact content
-with open("line.txt", "rb") as f:
+# Resolve line.txt relative to this script's own location
+script_dir = Path(__file__).resolve().parent
+line_path = script_dir / "line.txt"
+
+with open(line_path, "rb") as f:
     content = f.read()
 
 # Resolve output directory from environment, with sensible default
